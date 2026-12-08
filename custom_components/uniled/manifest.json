@@ -44,9 +44,8 @@
     "uniled_scanner"
   ],
   "requirements": [
-    "async-timeout==5.0.1",
-    "pycryptodome>=3.17",
-    "cryptography"
+    "async-timeout==4.0.3",
+    "pycryptodome>=3.17"
   ],
   "version": "3.0.11"
 }

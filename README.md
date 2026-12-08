@@ -49,8 +49,18 @@ after an intentional dependency change:
 
 ```bash
 uv pip compile --python-version 3.14.2 --generate-hashes \
+  --constraint .venv/lib/python3.14/site-packages/homeassistant/package_constraints.txt \
   --output-file requirements_test.lock requirements_test.txt
 ```
+
+The lock is resolved under the target HA package constraints, not just PyPI's
+unconstrained dependency resolution. Runtime requirements do not redeclare
+`cryptography`, because it is already managed by HA core.
+
+For HACS validation, the fork owner must also enable **Issues** in repository
+Settings and add repository topics such as `home-assistant` and `hacs` in the
+GitHub About panel. These are repository settings, not integration code. A
+repository-scoped deploy key cannot change those settings.
 
 ## Controlled installation and rollback
 
