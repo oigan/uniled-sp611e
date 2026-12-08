@@ -703,12 +703,19 @@ class BanlanX2(UniledBleModel):
 ##
 ## Device Signatures
 ##
+# Model IDs the BanlanX app (v3.3.6) routes to its "/sp611e" page with the same
+# RGB + built-in mic capabilities (specFunctions 87): SP611E variants plus
+# SP616E (0x0b), Light Bar (0x1a), LED Strip (0x1c, 0x8f), SP611E (0x1d, 0x8e).
+SP611E_MODEL_CODES: Final = (
+    0x04, 0x0B, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x1A, 0x1C, 0x1D, 0x8E, 0x8F,
+)
+
 SP611E = BanlanX2(
-    code=[0x04, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15],
+    code=list(SP611E_MODEL_CODES),
     name="SP611E",
     info="SPI RGB (Music) Controller",
     # Fix: Issue #47 and #52 - Second byte can be different so only check first byte
-    data=[b"\x04", b"\x10", b"\x11", b"\x12", b"\x13", b"\x14", b"\x15"],
+    data=[bytes([code]) for code in SP611E_MODEL_CODES],
     colors=3,
     intmic=True,
 )

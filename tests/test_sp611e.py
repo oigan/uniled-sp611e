@@ -93,3 +93,30 @@ async def test_kelvin_state_has_precedence_over_legacy_mired(device, coordinator
     light = importlib.import_module("custom_components.uniled.light")
     entity = light.UniledLightEntity(coordinator, device.master, LightStripFeature())
     assert entity.color_temp_kelvin == 5000
+
+
+@pytest.mark.parametrize("model_code", [0x0B, 0x1A, 0x1C, 0x1D, 0x8E, 0x8F])
+def test_app_sp611e_model_codes_are_discovered_as_sp611e(model_code):
+    """Codes the BanlanX app routes to its SP611E page must resolve to SP611E only."""
+    from bleak.backends.device import BLEDevice
+    from bleak.backends.scanner import AdvertisementData
+
+    from custom_components.uniled.lib.ble.device import BANLANX_MANUFACTURER_ID
+    from custom_components.uniled.lib.ble.models import UNILED_BLE_MODELS
+
+    advertisement = AdvertisementData(
+        local_name="SP611E",
+        manufacturer_data={BANLANX_MANUFACTURER_ID: bytes([model_code, 0x10])},
+        service_data={},
+        service_uuids=["0000ffe0-0000-1000-8000-00805f9b34fb"],
+        tx_power=None,
+        rssi=-60,
+        platform_data=(),
+    )
+    ble_device = BLEDevice("00:11:22:33:44:55", "SP611E", {})
+    matches = [
+        model.model_name
+        for model in UNILED_BLE_MODELS
+        if model.match_ble_device(ble_device, advertisement)
+    ]
+    assert matches == ["SP611E"]
