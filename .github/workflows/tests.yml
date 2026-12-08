@@ -1,0 +1,27 @@
+name: SP611E compatibility tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: requirements_test.lock
+      - name: Install locked target-HA test environment
+        run: python -m pip install --require-hashes -r requirements_test.lock
+      - name: Run all offline regression tests
+        run: python -m pytest -q --tb=short
+      - name: Compile integration and tests
+        run: python -m compileall -q custom_components/uniled tests

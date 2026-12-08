@@ -22,6 +22,7 @@
     }
   ],
   "codeowners": [
+    "@oigan",
     "@monty68"
   ],
   "config_flow": true,
@@ -34,17 +35,18 @@
       "registered_devices": true
     }
   ],
-  "documentation": "https://github.com/monty68/uniled",
+  "documentation": "https://github.com/oigan/uniled-sp611e",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/monty68/uniled/issues",
+  "issue_tracker": "https://github.com/oigan/uniled-sp611e/issues",
   "loggers": [
     "uniled",
     "uniled_scanner"
   ],
   "requirements": [
+    "async-timeout==5.0.1",
     "pycryptodome>=3.17",
     "cryptography"
   ],
-  "version": "3.0.10"
+  "version": "3.0.11"
 }

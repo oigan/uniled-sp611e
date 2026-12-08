@@ -1,3 +1,92 @@
+# UniLED SP611E — compatibility fork
+
+This fork of [monty68/uniled](https://github.com/monty68/uniled/tree/dev_v3)
+starts from **`dev_v3` / UniLED 3.0.10** and targets **SP611E on Home Assistant
+2026.12.1**. The first compatibility build is **3.0.11**.
+
+**Status:** development branch `fix/ha-2026.12-compat`, not a published release.
+The fork's default `main` branch still contains the original upstream code.
+Do not install the default branch expecting this fix. HACS release installation
+will be documented after an approved merge/tag; this branch is currently for
+review and controlled manual deployment only.
+
+## What this build changes
+
+- Fixes light-platform loading after HA removed its `ATTR_COLOR_TEMP` export.
+- Reuses UniLED's existing legacy `color_temp` key; it does **not** substitute a
+  Kelvin key or change mired/Kelvin conversion semantics.
+- Declares `async-timeout`, which UniLED imports directly but current HA core
+  does not install by default.
+- Preserves the **`uniled` domain**, config entries, entity unique IDs and SP611E
+  command protocol. Do not delete/re-add the existing integration.
+- Adds offline tests with real HA modules for all seven entity-platform imports,
+  SP611E RGB state, power/RGB/effect packets, entity identity and temperature
+  compatibility. The documented upstream status frame is a test fixture, not a
+  fabricated live-device result.
+
+**Verification scope:** software regression tests against HA 2026.12.1 and Python
+3.14.2 or newer in the 3.14 series. No hardware control has been exercised by the
+suite, and the inherited support list below is not a claim that this fork has
+hardware-tested other controllers. The suite blocks outbound network and BLE
+connection/scanning operations. Five dependency deprecation warnings from HA and
+`backoff` are currently visible and do not fail the suite.
+
+## Run the checks
+
+Use a disposable development environment, not the live HA environment:
+
+```bash
+python3.14 -m venv .venv
+. .venv/bin/activate
+python -m pip install --require-hashes -r requirements_test.lock
+python -m pytest -q --tb=short
+python -m compileall -q custom_components/uniled tests
+```
+
+The lock includes the optional HA Bluetooth/USB/Supervisor import dependencies;
+installing only the `homeassistant` package is insufficient. To refresh the lock
+after an intentional dependency change:
+
+```bash
+uv pip compile --python-version 3.14.2 --generate-hashes \
+  --output-file requirements_test.lock requirements_test.txt
+```
+
+## Controlled installation and rollback
+
+Installation is a separate approval step. Development/CI never installs into HA,
+restarts HA, pairs the controller or changes a light.
+
+1. Record the approved **exact commit** and current installed version. Back up
+   the complete live `custom_components/uniled` directory outside that directory
+   and take a Home Assistant configuration backup. Keep the existing config entry
+   and entity/device registries; never publish those files because they can
+   contain sensitive data.
+2. Download/archive that exact commit, not a moving branch or this repository's
+   default branch. Stage the complete `custom_components/uniled` directory and
+   compare it with the reviewed commit before replacing the live directory.
+3. Check how HACS currently manages UniLED. Prevent an upstream auto-update from
+   overwriting a manually deployed fork; do not install two copies under the same
+   domain. Migrate HACS repository tracking explicitly once a release exists.
+4. Agree a maintenance window, replace only the component directory, and restart
+   **HA Core only** if required to load changed Python modules. Do not restart
+   Proxmox, MQTT, Zigbee2MQTT or the Bluetooth adapter. A simple integration reload
+   may retain old imported Python modules and is not proof the new code loaded.
+5. Verify the loaded version, successful UniLED setup, existing `light.sp611e`
+   availability and unchanged entity IDs. Check logs for setup errors. Only after
+   approval, perform a small real-device control check and restore its prior state.
+6. If setup fails, restore the backed-up **complete** component directory and
+   restart HA Core in the same agreed window. Preserve logs; do not delete the
+   integration, re-pair the device or modify unrelated services as a workaround.
+
+## Attribution
+
+Original UniLED code is by Phil M / monty68 and contributors, under the MIT
+license. This fork retains the original [LICENSE](LICENSE) and acknowledgements.
+The reference documentation below describes upstream behavior.
+
+---
+
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
 [![BuyMeCoffee][buymecoffeebadge]][buymecoffee]
 [![GitHub Release][releases-shield]][releases]
