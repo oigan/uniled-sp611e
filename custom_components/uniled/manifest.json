@@ -2,23 +2,50 @@
   "domain": "uniled",
   "name": "Universal Light Controller",
   "bluetooth": [
-    { "manufacturer_id": 63517 },
-    { "manufacturer_id": 21301 },
-    { "manufacturer_id": 20563 },
-    { "manufacturer_id": 5053 },
-    { "manufacturer_id": 0 },
-    { "local_name": "SP1*" }
+    {
+      "manufacturer_id": 63517
+    },
+    {
+      "manufacturer_id": 21301
+    },
+    {
+      "manufacturer_id": 20563
+    },
+    {
+      "manufacturer_id": 5053
+    },
+    {
+      "manufacturer_id": 0
+    },
+    {
+      "local_name": "SP1*"
+    }
   ],
-  "codeowners": ["@monty68"],
+  "codeowners": [
+    "@oigan",
+    "@monty68"
+  ],
   "config_flow": true,
-  "dependencies": ["bluetooth_adapters"],
-  "documentation": "https://github.com/monty68/uniled",
+  "dependencies": [
+    "network",
+    "bluetooth_adapters"
+  ],
+  "dhcp": [
+    {
+      "registered_devices": true
+    }
+  ],
+  "documentation": "https://github.com/oigan/uniled-sp611e",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/monty68/uniled/issues",
-  "requirements": [
-    "pycryptodome>=3.17",
-    "cryptography"
+  "issue_tracker": "https://github.com/oigan/uniled-sp611e/issues",
+  "loggers": [
+    "uniled",
+    "uniled_scanner"
   ],
-  "version": "2.2.6"
+  "requirements": [
+    "async-timeout==4.0.3",
+    "pycryptodome>=3.17"
+  ],
+  "version": "3.0.11"
 }
