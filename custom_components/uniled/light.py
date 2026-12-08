@@ -12,7 +12,6 @@ import voluptuous as vol
 from homeassistant.components.light import (
     ATTR_BRIGHTNESS,
     ATTR_COLOR_MODE,
-    ATTR_COLOR_TEMP,
     ATTR_COLOR_TEMP_KELVIN,
     ATTR_EFFECT,
     ATTR_RGB_COLOR,
@@ -48,6 +47,8 @@ from .entity import (
     async_uniled_entity_setup,
 )
 from .lib.attributes import UniledAttribute
+# Keep legacy device values in mired; HA no longer exports this attribute key.
+from .lib.const import ATTR_HA_COLOR_TEMP as ATTR_COLOR_TEMP
 from .lib.const import (
     ATTR_HA_MAX_COLOR_TEMP_KELVIN,
     ATTR_HA_MAX_MIREDS,
